@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرَّجُلُ خَلْفَ القِنَاع | The Man Behind the Mask — حسين رجب</title>
+  <meta name="description" content="الرَّجُلُ خَلْفَ القِنَاع (The Man Behind the Mask) — فيلم أنيميشن درامي ورواية مصوّرة من 12 صفحة ولوحة قصة عن الطبيب الملكي شارل دي لورم (1619م). رسوم وتحريك: حسين رجب (Hussein Ragab)." />
+  <style>
+    :root {
+      --bg: #0d0b09;
+      --surface: #171310;
+      --surface-2: #211b16;
+      --border: #3b3024;
+      --gold: #d4b47c;
+      --gold-dim: #9c8154;
+      --parchment: #f3e6cb;
+      --text: #ece3d2;
+      --muted: #b1a48e;
+      --accent-blue: #7ea3bd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #1e1812 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: "Amiri", "Geeza Pro", "Noto Naskh Arabic", "Traditional Arabic", "Segoe UI", Tahoma, Georgia, serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    html[lang="en"] body {
+      font-family: "Georgia", "Liberation Serif", "Segoe UI", system-ui, sans-serif;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header.nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(13, 11, 9, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 12px 20px; max-width: 1180px; margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--parchment); }
+    .brand-badge {
+      font-size: 0.78rem; padding: 2px 9px; border-radius: 999px;
+      border: 1px solid var(--gold-dim); color: var(--gold); background: rgba(212,180,124,0.08);
+    }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.96rem; }
+    .nav-links a { color: var(--muted); padding: 4px 8px; border-radius: 6px; transition: 0.2s; }
+    .nav-links a:hover { color: var(--parchment); background: rgba(212,180,124,0.08); text-decoration: none; }
+    .lang-btn {
+      cursor: pointer; padding: 6px 14px; border-radius: 8px;
+      border: 1px solid var(--gold); background: rgba(212,180,124,0.14);
+      color: var(--parchment); font-weight: 700; font-family: inherit; font-size: 0.92rem;
+    }
+    .lang-btn:hover { background: var(--gold); color: #120f0b; }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 38px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 34px; align-items: center;
+    }
+    @media (max-width: 840px) { .hero-grid { grid-template-columns: 1fr; } }
+    .eyebrow { color: var(--gold); font-size: 0.95rem; letter-spacing: 0.04em; margin-bottom: 8px; }
+    h1.title { font-size: clamp(2.1rem, 4.4vw, 3.4rem); color: var(--parchment); line-height: 1.22; margin-bottom: 12px; }
+    .subtitle { font-size: 1.16rem; color: var(--muted); margin-bottom: 18px; max-width: 62ch; }
+    .credit-box {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); margin-bottom: 22px; color: var(--parchment); font-size: 1rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 0.98rem;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-family: inherit; transition: 0.2s;
+    }
+    .btn:hover { border-color: var(--gold); text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--gold); color: #14100b; border-color: var(--gold); }
+    .btn-primary:hover { background: #e3c894; }
+    .cover-frame {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--gold-dim);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7); background: #000;
+      max-width: 380px; margin: 0 auto;
+    }
+    .cover-frame img { width: 100%; display: block; }
+
+    /* Sections */
+    section.block { padding: 44px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .sec-title { font-size: 1.75rem; color: var(--parchment); }
+    .sec-desc { color: var(--muted); font-size: 1rem; max-width: 68ch; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .pill-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      cursor: pointer; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.94rem;
+    }
+    .tab-btn.active { background: var(--gold); color: #14100b; border-color: var(--gold); }
+
+    /* Video theater */
+    .video-wrap {
+      background: #050403; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; justify-content: center; align-items: center; padding: 10px;
+    }
+    video.player-16x9 { width: 100%; max-height: 620px; border-radius: 8px; background: #000; }
+    video.player-9x16 { max-height: 620px; width: auto; max-width: 100%; border-radius: 8px; background: #000; }
+    .notice {
+      margin-top: 14px; padding: 12px 16px; border-radius: 9px;
+      border: 1px solid rgba(212,180,124,0.45); background: rgba(212,180,124,0.08);
+      font-size: 0.96rem; color: var(--parchment);
+    }
+
+    /* Comic Reader */
+    .reader-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .reader-stage {
+      background: #090706; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      text-align: center;
+    }
+    .reader-stage img {
+      max-height: 760px; max-width: 100%; border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.75); cursor: zoom-in;
+    }
+    .thumb-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding: 14px 4px 6px;
+    }
+    .thumb {
+      flex: 0 0 76px; border-radius: 6px; overflow: hidden; border: 2px solid transparent;
+      cursor: pointer; opacity: 0.65; transition: 0.2s; background: var(--surface-2);
+    }
+    .thumb.active, .thumb:hover { opacity: 1; border-color: var(--gold); }
+    .thumb img { width: 100%; display: block; }
+    .thumb span { display: block; text-align: center; font-size: 0.78rem; padding: 2px 0; color: var(--muted); }
+
+    /* Storyboard grid */
+    .scene-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px;
+    }
+    .scene-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .scene-num { color: var(--gold); font-weight: 700; font-size: 0.92rem; }
+    .scene-title { font-size: 1.2rem; color: var(--parchment); font-weight: 700; }
+    .scene-line { font-size: 0.98rem; color: var(--text); border-inline-start: 2px solid var(--gold-dim); padding-inline-start: 10px; }
+    .scene-sfx { font-size: 0.88rem; color: var(--accent-blue); }
+
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    @media (max-width: 760px) { .overview-grid { grid-template-columns: 1fr; } }
+    .overview-card img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; cursor: zoom-in; }
+
+    /* Downloads */
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .dl-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .dl-item h4 { color: var(--parchment); font-size: 1.06rem; }
+    .dl-item p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 80;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 6px; box-shadow: 0 20px 60px #000; }
+    .lightbox button {
+      position: fixed; top: 18px; inset-inline-end: 24px; background: var(--surface-2);
+      color: var(--parchment); border: 1px solid var(--gold); border-radius: 999px;
+      width: 42px; height: 42px; font-size: 1.3rem; cursor: pointer;
+    }
+    footer { padding: 30px 0 44px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span data-ar="الرَّجُلُ خَلْفَ القِنَاع" data-en="The Man Behind the Mask">الرَّجُلُ خَلْفَ القِنَاع</span>
+        <span class="brand-badge">1619 · Interactive Archive</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#theater" data-ar="الفيلم" data-en="Film">الفيلم</a>
+        <a href="#comic" data-ar="الرواية المصوّرة (١٢ صفحة)" data-en="Graphic Novel (12 Pages)">الرواية المصوّرة (١٢ صفحة)</a>
+        <a href="#storyboard" data-ar="لوحة القصة والمشاهد" data-en="Storyboard">لوحة القصة والمشاهد</a>
+        <a href="#downloads" data-ar="التحميلات" data-en="Downloads">التحميلات</a>
+        <button id="langToggle" class="lang-btn" type="button">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow" data-ar="رواية مصوّرة وفيلم أنيميشن درامي تاريخي" data-en="HISTORICAL ANIMATED SHORT FILM &amp; GRAPHIC NOVEL">رواية مصوّرة وفيلم أنيميشن درامي تاريخي</div>
+          <h1 class="title" data-ar="الرَّجُلُ خَلْفَ القِنَاع" data-en="THE MAN BEHIND THE MASK">الرَّجُلُ خَلْفَ القِنَاع</h1>
+          <p class="subtitle" data-ar="قبل أن يصبحَ أسطورةً للرعب... كان طبيبًا رفضَ أن يفرّ. القصة الإنسانية الحقيقية للطبيب الملكي شارل دي لورم (١٦١٩م) وابتكار أوّل بدلة وقائية في التاريخ." data-en="Before he became a symbol of fear, he was a doctor who refused to leave. The true 1619 human story of royal physician Charles de Lorme and the first protective medical armor.">
+            قبل أن يصبحَ أسطورةً للرعب... كان طبيبًا رفضَ أن يفرّ. القصة الإنسانية الحقيقية للطبيب الملكي شارل دي لورم (١٦١٩م) وابتكار أوّل بدلة وقائية في التاريخ.
+          </p>
+          <div class="credit-box">
+            <span data-ar="تأليف وتحريك ورسوم:" data-en="Creator &amp; Animator:">تأليف وتحريك ورسوم:</span>
+            <strong>حسين رجب · Hussein Ragab</strong>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#comic" data-ar="اقرأ الرواية المصوّرة (١٢ صفحة)" data-en="Read 12-Page Graphic Novel">اقرأ الرواية المصوّرة (١٢ صفحة)</a>
+            <a class="btn" href="#theater" data-ar="شاهد الفيلم" data-en="Watch Film">شاهد الفيلم</a>
+            <a class="btn" href="assets/The_Man_Behind_the_Mask_Comic_AR.pdf" download data-ar="تحميل PDF العربي (13.5 MB)" data-en="Download Arabic PDF (13.5 MB)">تحميل PDF العربي (13.5 MB)</a>
+          </div>
+        </div>
+        <div class="cover-frame">
+          <img id="heroCover" src="assets/comic_ar/page_01.png" alt="The Man Behind the Mask Cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM THEATER -->
+    <section id="theater" class="block">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-ar="صالة العرض السينمائي" data-en="Cinema Theater">صالة العرض السينمائي</h2>
+          <p class="sec-desc" data-ar="شاهد النسخة الكاملة بدقة 1080p أو النسخة الطولية للهواتف (9:16)." data-en="Watch the 1080p widescreen master or the 9:16 mobile vertical theater edition.">شاهد النسخة الكاملة بدقة 1080p أو النسخة الطولية للهواتف (9:16).</p>
+        </div>
+        <div class="pill-tabs">
+          <button class="tab-btn active" data-video="ar_1080p" data-ar="النسخة العربية 1080p (ElevenLabs 100%)" data-en="Arabic 1080p (ElevenLabs 100%)">النسخة العربية 1080p (ElevenLabs 100%)</button>
+          <button class="tab-btn" data-video="ar_9x16" data-ar="العربية للهواتف 9:16" data-en="Arabic 9:16 Mobile">العربية للهواتف 9:16</button>
+          <button class="tab-btn" data-video="en_1080p" data-ar="الإنجليزية 1080p" data-en="English 1080p">الإنجليزية 1080p</button>
+          <button class="tab-btn" data-video="en_9x16" data-ar="الإنجليزية للهواتف 9:16" data-en="English 9:16 Mobile">الإنجليزية للهواتف 9:16</button>
+        </div>
+      </div>
+      <div class="video-wrap">
+        <video id="filmPlayer" class="player-16x9" controls preload="metadata" poster="assets/master_storyboard_overview.jpg">
+          <source id="filmSource" src="assets/The_Man_Behind_the_Mask_AR_1080p.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div id="arCheckNote" class="notice" data-ar="هندسة الصوت (النسخة العربية): 100% من ElevenLabs — جميع الأصوات التمثيلية والروائية (36 مقطعًا عبر Eleven v4) وكافة المؤثرات البيئية والموسيقى التصويرية عبر ElevenLabs Sound Generation." data-en="Arabic Audio Architecture: 100% ElevenLabs — all 36 Arabic voice &amp; dialogue tracks via Eleven v4, plus every sound effect, ambience bed, and 10-scene orchestral score from ElevenLabs Sound Generation.">
+        هندسة الصوت (النسخة العربية): 100% من ElevenLabs — جميع الأصوات التمثيلية والروائية (36 مقطعًا عبر Eleven v4) وكافة المؤثرات البيئية والموسيقى التصويرية عبر ElevenLabs Sound Generation.
+      </div>
+    </section>
+
+    <!-- GRAPHIC NOVEL READER -->
+    <section id="comic" class="block">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-ar="الرواية المصوّرة — ١٢ صفحة كاملة" data-en="12-Page Graphic Novel Reader">الرواية المصوّرة — ١٢ صفحة كاملة</h2>
+          <p class="sec-desc" data-ar="اختر اللغة العربية أو الإنجليزية وتصفّح الصفحات بالترتيب مع إمكانية التكبير بالنقر على أي صفحة." data-en="Switch smoothly between the Arabic RTL and English editions. Click any page for high-resolution zoom.">اختر اللغة العربية أو الإنجليزية وتصفّح الصفحات بالترتيب مع إمكانية التكبير بالنقر على أي صفحة.</p>
+        </div>
+        <div class="pill-tabs">
+          <button class="tab-btn active" data-comic-lang="ar" data-ar="النسخة العربية (RTL)" data-en="Arabic Edition">النسخة العربية (RTL)</button>
+          <button class="tab-btn" data-comic-lang="en" data-ar="النسخة الإنجليزية" data-en="English Edition">النسخة الإنجليزية</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="reader-bar">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button id="prevPageBtn" class="btn" type="button" data-ar="السابق" data-en="Previous">السابق</button>
+            <button id="nextPageBtn" class="btn btn-primary" type="button" data-ar="التالي" data-en="Next">التالي</button>
+          </div>
+          <div id="pageLabel" style="font-weight:700; color:var(--parchment); font-size:1.05rem;">صفحة ١ / ١٢</div>
+          <div style="display:flex; gap:8px;">
+            <button id="zoomPageBtn" class="btn" type="button" data-ar="تكبير" data-en="Zoom">تكبير</button>
+            <a id="comicPdfDl" class="btn" href="assets/The_Man_Behind_the_Mask_Comic_AR.pdf" download data-ar="تحميل PDF" data-en="Download PDF">تحميل PDF</a>
+          </div>
+        </div>
+        <div class="reader-stage">
+          <img id="comicMainImg" src="assets/comic_ar/page_01.png" alt="Comic Page" />
+        </div>
+        <div id="thumbStrip" class="thumb-strip"></div>
+      </div>
+    </section>
+
+    <!-- STORYBOARD & 10 SCENES -->
+    <section id="storyboard" class="block">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-ar="لوحة القصة الكاملة (١٠ مشاهد · ٣٧ لقطة)" data-en="10-Scene Storyboard &amp; Script Overview">لوحة القصة الكاملة (١٠ مشاهد · ٣٧ لقطة)</h2>
+          <p class="sec-desc" data-ar="البنية الدرامية الكاملة من ليالي الرعب في القرن السابع عشر حتّى إرث الطب الحديث والمتحف." data-en="Complete dramatic arc from 17th-century quarantine streets to modern PPE and quiet museum glass.">البنية الدرامية الكاملة من ليالي الرعب في القرن السابع عشر حتّى إرث الطب الحديث والمتحف.</p>
+        </div>
+        <a class="btn" href="assets/plague_doctor_script_and_storyboard_AR.md" target="_blank" data-ar="عرض ملف السيناريو العربي الكامل" data-en="Open Full Arabic Script Markdown">عرض ملف السيناريو العربي الكامل</a>
+      </div>
+
+      <div id="sceneGrid" class="scene-grid"></div>
+
+      <div class="overview-grid">
+        <div class="card overview-card">
+          <h3 style="margin-bottom:10px; color:var(--parchment);" data-ar="اللوحة المرجعية الشاملة للمشاهد" data-en="Master Storyboard Overview">اللوحة المرجعية الشاملة للمشاهد</h3>
+          <img class="zoomable" src="assets/master_storyboard_overview.jpg" alt="Master Storyboard Overview" />
+        </div>
+        <div class="card overview-card">
+          <h3 style="margin-bottom:10px; color:var(--parchment);" data-ar="لوحة جميع اللقطات الـ ٣٧ (Contact Sheet)" data-en="37-Shot Visual Contact Sheet">لوحة جميع اللقطات الـ ٣٧ (Contact Sheet)</h3>
+          <img class="zoomable" src="assets/contact_sheet.jpg" alt="Contact Sheet" />
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section id="downloads" class="block" style="border-bottom:none;">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" data-ar="مركز التحميلات والملفات" data-en="Direct Downloads Archive">مركز التحميلات والملفات</h2>
+          <p class="sec-desc" data-ar="جميع الملفات مهيّأة للتحميل المباشر أو التصفح من أي جهاز في أي مكان." data-en="Every film export, graphic novel PDF, script, and subtitle archive ready for direct access anywhere.">جميع الملفات مهيّأة للتحميل المباشر أو التصفح من أي جهاز في أي مكان.</p>
+        </div>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="الرواية المصوّرة العربية (PDF)" data-en="Arabic Graphic Novel (PDF)">الرواية المصوّرة العربية (PDF)</h4>
+            <p data-ar="١٢ صفحة كاملة بالخط العربي الأصيل وفقاعات الحوار (13.5 MB)" data-en="Complete 12-page Arabic RTL comic (13.5 MB)">١٢ صفحة كاملة بالخط العربي الأصيل وفقاعات الحوار (13.5 MB)</p>
+          </div>
+          <a class="btn btn-primary" href="assets/The_Man_Behind_the_Mask_Comic_AR.pdf" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="الرواية المصوّرة الإنجليزية (PDF)" data-en="English Graphic Novel (PDF)">الرواية المصوّرة الإنجليزية (PDF)</h4>
+            <p data-ar="١٢ صفحة كاملة بدقة عالية متوافقة مع الهواتف (15.7 MB)" data-en="Complete 12-page English edition (15.7 MB)">١٢ صفحة كاملة بدقة عالية متوافقة مع الهواتف (15.7 MB)</p>
+          </div>
+          <a class="btn" href="assets/The_Man_Behind_the_Mask_Comic.pdf" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="الفيلم العربي الكامل 1080p (ElevenLabs 100%)" data-en="Arabic Feature Film 1080p (ElevenLabs 100%)">الفيلم العربي الكامل 1080p (ElevenLabs 100%)</h4>
+            <p data-ar="النسخة العربية الكاملة بدقة 1920×1080 مع الترجمة العربية وأصوات وموسيقى ElevenLabs" data-en="1920x1080 Arabic H.264 Master with burned Arabic RTL subtitles &amp; 100% ElevenLabs audio">النسخة العربية الكاملة بدقة 1920×1080 مع الترجمة العربية وأصوات وموسيقى ElevenLabs</p>
+          </div>
+          <a class="btn btn-primary" href="assets/The_Man_Behind_the_Mask_AR_1080p.mp4" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="الفيلم العربي للهواتف 9:16 (MP4)" data-en="Arabic Mobile Cut 9:16 (MP4)">الفيلم العربي للهواتف 9:16 (MP4)</h4>
+            <p data-ar="النسخة الطولية للهواتف والمنصات الرأسية (720×1280)" data-en="Vertical Arabic theater edition for phones &amp; Reels">النسخة الطولية للهواتف والمنصات الرأسية (720×1280)</p>
+          </div>
+          <a class="btn" href="assets/The_Man_Behind_the_Mask_AR_9x16_Vertical.mp4" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="الفيلم العربي بدون ترجمة (Clean 1080p)" data-en="Arabic Clean Master 1080p (No Subtitles)">الفيلم العربي بدون ترجمة (Clean 1080p)</h4>
+            <p data-ar="نسخة نظيفة خالية من الترجمة للعرض والمونتاج" data-en="Subtitle-free 1080p master with full Arabic ElevenLabs audio">نسخة نظيفة خالية من الترجمة للعرض والمونتاج</p>
+          </div>
+          <a class="btn" href="assets/The_Man_Behind_the_Mask_AR_1080p_Clean.mp4" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="الفيلم الإنجليزي 1080p (MP4)" data-en="English Feature Short 1080p (MP4)">الفيلم الإنجليزي 1080p (MP4)</h4>
+            <p data-ar="نسخة العرض الإنجليزية الكاملة 1920×1080 (16.7 MB)" data-en="1920x1080 English H.264 Cinema Master (16.7 MB)">نسخة العرض الإنجليزية الكاملة 1920×1080 (16.7 MB)</p>
+          </div>
+          <a class="btn" href="assets/The_Man_Behind_the_Mask_1080p.mp4" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="السيناريو ولوحة القصة العربية" data-en="Arabic Script &amp; Storyboard">السيناريو ولوحة القصة العربية</h4>
+            <p data-ar="النص الدرامي الكامل وتفاصيل ٣٧ لقطة ومؤثرات ElevenLabs" data-en="Full 10-scene / 37-shot Arabic screenplay &amp; cues">النص الدرامي الكامل وتفاصيل ٣٧ لقطة ومؤثرات ElevenLabs</p>
+          </div>
+          <a class="btn" href="assets/plague_doctor_script_and_storyboard_AR.md" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <h4 data-ar="ملف الترجمة العربية الزمني (SRT)" data-en="Arabic Subtitles Archive (SRT)">ملف الترجمة العربية الزمني (SRT)</h4>
+            <p data-ar="ملف التزامن الزمني للحوار والمشاهد العربية" data-en="Timecoded Arabic dialogue &amp; narration track">ملف التزامن الزمني للحوار والمشاهد العربية</p>
+          </div>
+          <a class="btn" href="assets/subtitles_ar.srt" download data-ar="تحميل" data-en="Download">تحميل</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p data-ar="الرَّجُلُ خَلْفَ القِنَاع · The Man Behind the Mask — تأليف وتحريك ورسوم: حسين رجب (Hussein Ragab)" data-en="The Man Behind the Mask (الرَّجُلُ خَلْفَ القِنَاع) — Created &amp; Animated by Hussein Ragab">
+        الرَّجُلُ خَلْفَ القِنَاع · The Man Behind the Mask — تأليف وتحريك ورسوم: حسين رجب (Hussein Ragab)
+      </p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox">
+    <button id="lbClose" type="button" aria-label="Close">×</button>
+    <img id="lbImg" src="" alt="Enlarged Preview" />
+  </div>
+
+  <script>
+    const SCENES = [
+      { n: "١ · 1", arTitle: "الخوف في المدينة", enTitle: "Fear in the City",
+        arQuote: "«أوروبا في القرن السابع عشر... مدينةٌ أفرغها عدوٌّ لا يُرى.»",
+        enQuote: "\"Seventeenth-century Europe. A city emptied by an invisible enemy.\"",
+        arCue: "الصوت (ElevenLabs): جرس الكنيسة البرونزي، المطر البارد، صرير العربة",
+        enCue: "ElevenLabs Audio: Bronze cathedral bell, cold cobblestone rain, wooden cart wheels" },
+      { n: "٢ · 2", arTitle: "ثمن الواجب", enTitle: "The Cost of Duty",
+        arQuote: "«إذن مَن سيبقى من أجل مَن لا يملكون سبيلًا للرحيل؟»",
+        enQuote: "\"Then who stays for the ones who cannot leave?\"",
+        arCue: "الصوت (ElevenLabs): ممرّ المستشفى الحجري، رثاء التشيلو والوتريات",
+        enCue: "ElevenLabs Audio: Stone hospital vault acoustics, mournful chamber strings" },
+      { n: "٣ · 3", arTitle: "شارل دي لورم", enTitle: "Charles de Lorme",
+        arQuote: "«إن عجزتُ عن إيقافِ المرض... فلعلّي أحمي الإنسانَ الذي يواجهه.»",
+        enQuote: "\"If I cannot stop the disease... perhaps I can protect the person fighting it.\"",
+        arCue: "الصوت (ElevenLabs): سكون غرفة الشموع والهارب والتشيلو",
+        enCue: "ElevenLabs Audio: Candlelit study ambience, delicate harp & pensive cello" },
+      { n: "٤ · 4", arTitle: "صناعة القناع", enTitle: "Crafting the Mask",
+        arQuote: "«فليخشَوْا القناعَ كما يشاؤون... ما دُمتُ قادرًا على الوصولِ إليهم.»",
+        enQuote: "\"Let them fear the mask... so long as I can reach them.\"",
+        arCue: "الصوت (ElevenLabs): قصّ وخياطة الجلد المشمَّع + منظور الصوت المكتوم",
+        enCue: "ElevenLabs Audio: Waxed leather shears & stitching foley + masked voice acoustics" },
+      { n: "٥ · 5", arTitle: "السير في الشوارع الخالية", enTitle: "Walking the Empty Streets",
+        arQuote: "«لا تخف يا بني... إنّه طبيب.» — «أنا هنا لأساعدكم.»",
+        enQuote: "\"Don't be afraid. He's a doctor.\" — \"I am here to help.\"",
+        arCue: "الصوت (ElevenLabs): طرق العكاز على الحصى المبتلّ والمطر الليلي",
+        enCue: "ElevenLabs Audio: Rhythmic wooden cane taps on wet cobblestones, solemn strings" },
+      { n: "٦ · 6", arTitle: "المريض في العتمة", enTitle: "The Patient",
+        arQuote: "«أنا مجرّدُ طبيبٍ خلف جلدٍ وأعشاب... ولن تواجهَ هذه الليلةَ وحدك.»",
+        enQuote: "\"I am only a doctor behind leather and herbs... you will not face this night alone.\"",
+        arCue: "الصوت (ElevenLabs): أنفاس الغرفة الخافتة + أداجيو وتري حنون",
+        enCue: "ElevenLabs Audio: Quiet sickroom breathing, intimate bedside string adagio" },
+      { n: "٧ · 7", arTitle: "الفجر: الإنسان خلف القناع", enTitle: "Dawn: The Man Beneath",
+        arQuote: "«لم يكن خلفَ الجلدِ وحشٌ قط... بل إنسانٌ رفضَ أن يشيحَ بنظره.»",
+        enQuote: "\"Beneath the leather was never a monster... only a human being who stayed until dawn.\"",
+        arCue: "الصوت (ElevenLabs): توقّف المطر + بيانو ووتريات الصباح الدافئة",
+        enCue: "ElevenLabs Audio: Rain clears into serene luminous dawn piano and warm strings" },
+      { n: "٨ · 8", arTitle: "رمزٌ في ذاكرة التاريخ", enTitle: "Symbol in History",
+        arQuote: "«ناسيًا أنّه صُنعَ لغايةٍ إنسانيةٍ واحدة: ألّا يتخلّى عن المريض أبدًا.»",
+        enQuote: "\"Forgetting it was built for one human purpose: never leave the sick behind.\"",
+        arCue: "الصوت (ElevenLabs): موسيقى وثائقية تاريخية وقورة بالهارب والتشيلو",
+        enCue: "ElevenLabs Audio: Reflective historical documentary cello & warm harp" },
+      { n: "٩ · 9", arTitle: "صدى في الطب الحديث", enTitle: "Echo in Modern Medicine",
+        arQuote: "«أربعمئةِ عامٍ تفصلُ بينهما... وعِلمٌ مختلف... لكنَّ الشجاعةَ هي نفسُها.»",
+        enQuote: "\"Four hundred years apart. Different science. The exact same courage.\"",
+        arCue: "الصوت (ElevenLabs): ذروة أوركسترالية ملهمة تربط الماضي بالحاضر",
+        enCue: "ElevenLabs Audio: Inspiring orchestral swell uniting 1619 & modern healthcare" },
+      { n: "١٠ · 10", arTitle: "اللقطة الأخيرة: المتحف", enTitle: "Final Shot: The Museum",
+        arQuote: "«لم يَعُد وجهًا للخوف... بل أوّلَ درعٍ صُنعَ يومًا لإنقاذِ حياة.»",
+        enQuote: "\"No longer a face of fear... but the first armor ever worn to save a life.\"",
+        arCue: "الصوت (ElevenLabs): هدوء قاعة المتحف وبيانو منفرد يتلاشى بسكون",
+        enCue: "ElevenLabs Audio: Quiet museum hall tone & solitary solo piano epilogue" }
+    ];
+
+    let uiLang = "ar";
+    let comicLang = "ar";
+    let currentPage = 1;
+
+    function pageSrc(lang, p) {
+      const folder = lang === "ar" ? "comic_ar" : "comic_en";
+      return `assets/${folder}/page_${String(p).padStart(2, "0")}.png`;
+    }
+
+    function renderScenes() {
+      const grid = document.getElementById("sceneGrid");
+      grid.innerHTML = SCENES.map(s => `
+        <article class="scene-card">
+          <div class="scene-num">${uiLang === "ar" ? "المشهد" : "SCENE"} ${s.n}</div>
+          <div class="scene-title">${uiLang === "ar" ? s.arTitle : s.enTitle}</div>
+          <p class="scene-line">${uiLang === "ar" ? s.arQuote : s.enQuote}</p>
+          <div class="scene-sfx">${uiLang === "ar" ? s.arCue : s.enCue}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderComic() {
+      const img = document.getElementById("comicMainImg");
+      img.src = pageSrc(comicLang, currentPage);
+      document.getElementById("heroCover").src = pageSrc(comicLang, 1);
+      const lbl = uiLang === "ar" ? `صفحة ${currentPage} من ١٢` : `Page ${currentPage} of 12`;
+      document.getElementById("pageLabel").textContent = lbl;
+      const pdfLink = document.getElementById("comicPdfDl");
+      pdfLink.href = comicLang === "ar" ? "assets/The_Man_Behind_the_Mask_Comic_AR.pdf" : "assets/The_Man_Behind_the_Mask_Comic.pdf";
+      const strip = document.getElementById("thumbStrip");
+      strip.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1).map(p => `
+        <div class="thumb ${p === currentPage ? "active" : ""}" data-page="${p}">
+          <img src="${pageSrc(comicLang, p)}" alt="Page ${p}" loading="lazy" />
+          <span>${p}</span>
+        </div>
+      `).join("");
+      strip.querySelectorAll(".thumb").forEach(el => {
+        el.onclick = () => { currentPage = Number(el.dataset.page); renderComic(); };
+      });
+    }
+
+    function applyLang() {
+      document.documentElement.lang = uiLang;
+      document.documentElement.dir = uiLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = uiLang === "ar" ? "English" : "العربية";
+      document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+        el.innerHTML = el.dataset[uiLang];
+      });
+      renderScenes();
+      renderComic();
+    }
+
+    document.getElementById("langToggle").onclick = () => {
+      uiLang = uiLang === "ar" ? "en" : "ar";
+      comicLang = uiLang;
+      document.querySelectorAll("[data-comic-lang]").forEach(b => b.classList.toggle("active", b.dataset.comicLang === comicLang));
+      applyLang();
+    };
+
+    document.querySelectorAll("[data-comic-lang]").forEach(btn => {
+      btn.onclick = () => {
+        comicLang = btn.dataset.comicLang;
+        document.querySelectorAll("[data-comic-lang]").forEach(b => b.classList.toggle("active", b === btn));
+        renderComic();
+      };
+    });
+
+    document.getElementById("prevPageBtn").onclick = () => {
+      currentPage = currentPage > 1 ? currentPage - 1 : 12;
+      renderComic();
+    };
+    document.getElementById("nextPageBtn").onclick = () => {
+      currentPage = currentPage < 12 ? currentPage + 1 : 1;
+      renderComic();
+    };
+
+    const VIDEO_MAP = {
+      ar_1080p: { src: "assets/The_Man_Behind_the_Mask_AR_1080p.mp4", cls: "player-16x9" },
+      ar_9x16: { src: "assets/The_Man_Behind_the_Mask_AR_9x16_Vertical.mp4", cls: "player-9x16" },
+      en_1080p: { src: "assets/The_Man_Behind_the_Mask_1080p.mp4", cls: "player-16x9" },
+      en_9x16: { src: "assets/The_Man_Behind_the_Mask_9x16_Vertical.mp4", cls: "player-9x16" },
+    };
+
+    document.querySelectorAll("[data-video]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-video]").forEach(b => b.classList.toggle("active", b === btn));
+        const cfg = VIDEO_MAP[btn.dataset.video] || VIDEO_MAP.ar_1080p;
+        const player = document.getElementById("filmPlayer");
+        const src = document.getElementById("filmSource");
+        player.className = cfg.cls;
+        src.src = cfg.src;
+        player.load();
+      };
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const openLb = (src) => { lbImg.src = src; lb.classList.add("open"); };
+    document.getElementById("zoomPageBtn").onclick = () => openLb(document.getElementById("comicMainImg").src);
+    document.getElementById("comicMainImg").onclick = () => openLb(document.getElementById("comicMainImg").src);
+    document.querySelectorAll(".zoomable").forEach(im => { im.onclick = () => openLb(im.src); });
+    document.getElementById("lbClose").onclick = () => lb.classList.remove("open");
+    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "ArrowRight") { if (uiLang === "ar") document.getElementById("prevPageBtn").click(); else document.getElementById("nextPageBtn").click(); }
+      if (e.key === "ArrowLeft") { if (uiLang === "ar") document.getElementById("nextPageBtn").click(); else document.getElementById("prevPageBtn").click(); }
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
